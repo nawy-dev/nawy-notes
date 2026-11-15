@@ -87,6 +87,7 @@ e2e/                  Playwright على النسخة المبنية بـ Indexed
 - `Dexie.modify(cb)`: يجب ألا يُرجع الـ callback قيمة (استخدم كتلة `{}`).
 - متغير محلي باسم `st` يظلّل حالة المحرر (`editor/session.ts`)؛ تجنّب الاسم.
 - ترتيب الإضافات في `vite.config.ts`: `brandTokens()` قبل `tailwindcss()`.
+- `.github/workflows/deploy.yml` مثبَّت على `ubuntu-24.04` لا `ubuntu-latest`: صار latest = 26.04 (نوفمبر 2026) ولا يدعمه Playwright 1.56 فتفشل خطوة تثبيت المتصفح. عند رفع Playwright تحقّق من دعمه للنظام قبل تغيير الصورة.
 - بيئات الـ sandbox قد تحجب npm (403): اعتمد على CI للتحقق الحقيقي.
 
 ## ممنوع بلا موافقة صريحة من المالك
