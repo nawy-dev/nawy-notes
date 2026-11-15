@@ -5,7 +5,7 @@ import { icon } from '../lib/icons';
 import { toast } from '../lib/toast';
 import { st, hooks, notifySaved, showSaved, touch } from './session';
 import { toggleListMode } from './text';
-import { addImage } from './media';
+import { addImage, startRecording } from './media';
 import { startDrawing } from './draw-mode';
 
 // ============================================================
@@ -61,6 +61,7 @@ export function renderFooter() {
 
   const addMenu = `<div id="ePop" role="menu" class="absolute bottom-full start-2 z-10 mb-2 w-64 max-w-[calc(100vw-1rem)] overflow-hidden rounded-xl border border-slate-200 bg-white py-1 text-slate-800 shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
       <button type="button" role="menuitem" data-add="image" class="menu-item">${icon('image')} صورة</button>
+      <button type="button" role="menuitem" data-add="audio" class="menu-item">${icon('mic')} تسجيل صوتي</button>
       <button type="button" role="menuitem" data-add="draw" class="menu-item">${icon('pencil')} رسم</button>
       <div class="my-1 border-t border-slate-100 dark:border-slate-800"></div>
       <button type="button" role="menuitem" data-add="list" class="menu-item">${icon('list')} ${n.type === 'list' ? 'إخفاء خانات الاختيار' : 'إظهار خانات الاختيار'}</button>
@@ -105,6 +106,7 @@ export function renderFooter() {
         st.pop = null;
         renderFooter();
         if (add === 'image') void addImage();
+        else if (add === 'audio') void startRecording();
         else if (add === 'draw') startDrawing();
       }
     };

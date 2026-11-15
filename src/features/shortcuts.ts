@@ -120,6 +120,7 @@ export function showShortcutsHelp(): void {
         )}
       </ul>
       <p class="mt-3 text-xs text-slate-400">تعمل الاختصارات حتى مع لوحة المفاتيح العربية، ولا تعمل أثناء الكتابة في حقل.</p>
+      <p class="mt-2 text-xs text-slate-400">على الهاتف: للكتابة بالصوت اضغط على ميكروفون لوحة المفاتيح.</p>
     </div>`);
   document.body.appendChild(wrap);
   wrap.onclick = (e) => {
